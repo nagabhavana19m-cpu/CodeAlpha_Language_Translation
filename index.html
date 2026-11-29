@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Language Translation Tool</title>
+
+    <link rel="stylesheet" href="./style.css">
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background: linear-gradient(135deg, #FCE4EC, #764ba2);
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    width: 90%;
+    max-width: 850px;
+    margin: auto;
+    padding: 35px;
+    background: white;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+header h1 {
+    color: #333;
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+header p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.card {
+    width: 100%;
+    padding: 20px;
+    margin: 20px 0;
+    background: #f7f8ff;
+    border-radius: 15px;
+}
+
+h2 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+textarea {
+    width: 100%;
+    min-height: 130px;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.language-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+select {
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #e6d;
+    color: rgb(255, 255, 255);
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: rgb(238, 102, 107);
+}
+
+footer {
+    margin-top: 25px;
+    color: #777;
+    line-height: 1.8;
+}
+
+@media(max-width: 600px) {
+    .container {
+        width: 100%;
+        padding: 20px;
+    }
+}
+</style>
+    
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <header>
+            <h1>🌐 Language Translator</h1>
+            <p>Break language barriers with smart translation</p>
+        </header>
+
+        <main>
+
+            <!-- INPUT SECTION -->
+            <section class="card">
+
+                <h2>✎ Enter Your Text</h2>
+
+                <textarea
+                    id="inputText"
+                    placeholder="Type your text here..."
+                ></textarea>
+
+                <!-- LANGUAGE SELECTION -->
+                <div class="language-section">
+
+                    <div class="language-box">
+
+                        <label>From Language</label>
+
+                        <select id="sourceLanguage">
+                            <option value="en">English</option>
+                            <option value="te">Telugu</option>
+                            <option value="hi">Hindi</option>
+                            <option value="ta">Tamil</option>
+                            <option value="kn">Kannada</option>
+                            <option value="fr">French</option>
+                            <option value="es">Spanish</option>
+                            <option value="de">German</option>
+                            <option value="it">Italian</option>
+                            <option value="ar">Arabic</option>
+                        </select>
+
+                    </div>
+
+                    <button id="swapButton" class="swap-button">
+                        ⇄
+                    </button>
+
+                    <div class="language-box">
+
+                        <label>To Language</label>
+
+                        <select id="targetLanguage">
+                            <option value="te">Telugu</option>
+                            <option value="en">English</option>
+                            <option value="hi">Hindi</option>
+                            <option value="ta">Tamil</option>
+                            <option value="kn">Kannada</option>
+                            <option value="fr">French</option>
+                            <option value="es">Spanish</option>
+                            <option value="de">German</option>
+                            <option value="it">Italian</option>
+                            <option value="ar">Arabic</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <button id="translateButton" class="translate-button">
+                    ✦ TRANSLATE TEXT
+                </button>
+
+            </section>
+
+
+            <!-- OUTPUT SECTION -->
+            <section class="card">
+
+                <h2>✓ Translated Result</h2>
+
+                <textarea
+                    id="outputText"
+                    placeholder="Your translated text will appear here..."
+                    readonly
+                ></textarea>
+
+                <div class="bottom-buttons">
+
+                    <button id="copyButton" class="copy-button">
+                        📋
+                        <span>COPY</span>
+                    </button>
+
+                    <button id="clearButton" class="clear-button">
+                        ✕
+                        <span>CLEAR</span>
+                    </button>
+
+                </div>
+
+                <p id="status">Ready to translate!</p>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <p>Developed with HTML, CSS and JavaScript</p>
+            <p>CodeAlpha Artificial Intelligence Internship</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
